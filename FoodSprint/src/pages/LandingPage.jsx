@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Header from "./Header";
+import Header from "../components/Header";
 import Login from "./Login";
 import Register from "./Register";
 import "../App.css";

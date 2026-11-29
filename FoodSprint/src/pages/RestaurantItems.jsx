@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
-import "./Rest.css";
+import "../css/Rest.css";
 
 function RestaurantItems() {
 
@@ -173,18 +173,8 @@ function RestaurantItems() {
         <div className="menu-page">
             <div className="menu-container">
 
-                <header className="menu-navbar">
-                    <h2>Food<span>Sprint</span> 🍔</h2>
-                </header>
+                
 
-                <section className="menu-heading">
-                    <div>
-                        <h2>{restaurantName} Menu</h2>
-                        <p>Choose your favourite dishes.</p>
-                    </div>
-
-                    <span>{list.length} Items</span>
-                </section>
 
                 <div className="menu-categories">
                     {categories.map(c => (
