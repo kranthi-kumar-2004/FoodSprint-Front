@@ -226,7 +226,7 @@
 .item-description {
     position: absolute;
     inset: 0;
-    background: rgba(25, 25, 25, 0.92);
+    
     color: white;
     display: flex;
     align-items: center;
@@ -246,10 +246,7 @@
     text-align: center;
 }
 
-.menu-item-card:hover .item-description {
-    opacity: 1;
-    transform: translateY(0);
-}
+
 
 /* EMPTY MENU */
 

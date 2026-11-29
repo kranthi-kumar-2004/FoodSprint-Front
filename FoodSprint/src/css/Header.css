@@ -513,3 +513,178 @@
     color: transparent;
   }
 }
+
+/* =========================================
+   RESPONSIVE HEADER IMPROVEMENTS
+========================================= */
+
+/* Laptop and tablet */
+@media (max-width: 950px) {
+    .main-header {
+        padding: 0 25px;
+    }
+
+    .navbar {
+        padding: 0 10px;
+        gap: 12px;
+    }
+
+    .brand h2 {
+        font-size: 21px;
+    }
+
+    .location-text strong {
+        max-width: 130px;
+    }
+
+    .search-area {
+        flex: 1;
+        min-width: 100px;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 650px) {
+
+    .main-header {
+        height: 70px;
+        padding: 0 10px;
+    }
+
+    .navbar {
+        padding: 0;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    /* Hide brand link completely */
+    .brand-link {
+        display: none;
+    }
+
+    .nav-location {
+        flex: 0 1 auto;
+        min-width: 0;
+        gap: 5px;
+    }
+
+    .location-icon {
+        font-size: 17px;
+    }
+
+    .location-text strong {
+        max-width: 90px;
+        font-size: 10px;
+    }
+
+    .location-text small {
+        font-size: 7px;
+    }
+
+    .location-arrow {
+        font-size: 16px;
+    }
+
+    .search-area {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .search-input {
+        height: 38px;
+        padding: 0 8px;
+        gap: 5px;
+    }
+
+    .search-input span {
+        font-size: 15px;
+    }
+
+    .search-input input {
+        font-size: 11px;
+        min-width: 0;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .profile-button {
+        padding: 3px;
+    }
+
+    .profile-button img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .profile-arrow {
+        font-size: 13px;
+    }
+
+    .profile-dropdown {
+        width: 240px;
+        right: 0;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 390px) {
+
+    .main-header {
+        height: 65px;
+        padding: 0 7px;
+    }
+
+    .navbar {
+        gap: 6px;
+    }
+
+    .location-text strong {
+        max-width: 65px;
+        font-size: 9px;
+    }
+
+    .search-input {
+        height: 35px;
+        padding: 0 6px;
+    }
+
+    .search-input input {
+        font-size: 9px;
+    }
+
+    .header-actions {
+        gap: 3px;
+    }
+
+    .profile-button img {
+        width: 29px;
+        height: 29px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 340px) {
+
+    .nav-location {
+        gap: 3px;
+    }
+
+    .location-text strong {
+        max-width: 50px;
+    }
+
+    .location-arrow {
+        display: none;
+    }
+
+    .search-input span {
+        font-size: 12px;
+    }
+
+    .profile-arrow {
+        display: none;
+    }
+}
