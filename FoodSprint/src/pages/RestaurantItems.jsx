@@ -187,32 +187,49 @@ function RestaurantItems() {
                         </button>
                     ))}
                 </div>
-
+            {/* MENU ITEM GRID */}
                 <div className="menu-items-grid">
                     {filteredItems.map(item => (
-                        <div className="menu-item-card" key={item.id}>
+            <div className="menu-item-card" key={item.id}>
 
-                            <h3>{item.name}</h3>
+            <img src={item.imageUrl} alt={item.name} />
 
-                            <p>
-                                {item.type === "Veg" ? "🟢 Veg" : "🔴 Non-Veg"}
-                            </p>
+            <div className="menu-item-details">
 
-                            <div className="item-bottom">
-                                <strong>₹{item.price}</strong>
+                <h3>{item.name}</h3>
 
-                                <div className="quantity-control">
-                                    <button onClick={() => updateCart(item.id, -1)}>−</button>
+                <p>
+                    {item.type === "Veg" ? "🟢 Veg" : "🔴 Non-Veg"}
+                </p>
 
-                                    <span>{cart[item.id] || 0}</span>
+                <div className="item-bottom">
 
-                                    <button onClick={() => updateCart(item.id, 1)}>+</button>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+                    <strong>₹{item.price}</strong>
+
+                    <div className="quantity-control">
+
+                        <button onClick={() => updateCart(item.id, -1)}>
+                            −
+                        </button>
+
+                        <span>{cart[item.id] || 0}</span>
+
+                        <button onClick={() => updateCart(item.id, 1)}>
+                            +
+                        </button>
+
+                    </div>
+
                 </div>
+            </div>
 
+            <div className="item-description">
+                <p>{item.description}</p>
+            </div>
+
+        </div>
+    ))}
+</div>
                 {filteredItems.length === 0 && (
                     <p className="empty-menu">No items available.</p>
                 )}
