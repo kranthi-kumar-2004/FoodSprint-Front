@@ -1,14 +1,15 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
-
+  const [list, setList] = useState([]);
   const [location, setLocation] = useState("Detecting...");
   const [search, setSearch] = useState("");
   const [veg, setVeg] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-
+  const navigate = useNavigate();
   const restaurants = [
     {
       id: 1,
@@ -67,6 +68,12 @@ function Home() {
   ];
 
   // AUTOMATIC LOCATION
+  useEffect(() => {
+    fetch("https://foodsprint.kranthidev.space/api/restaurants/all")
+    .then(res=> res.json())
+    .then(data => setList(data))
+    .catch(err => console.log(err));
+  },[])
 
   useEffect(() => {
 
@@ -410,7 +417,7 @@ function Home() {
             </div>
 
             <span className="restaurant-count">
-              {filteredRestaurants.length} Restaurants
+              {list.length} Restaurants
             </span>
 
           </div>
@@ -418,11 +425,16 @@ function Home() {
 
           <div className="restaurant-grid">
 
-            {filteredRestaurants.length > 0 ? (
+            {list.length > 0 ? (
 
-              filteredRestaurants.map((rest) => (
+              list.map((rest) => (
 
-                <div className="restaurant-card" key={rest.id}>
+                <div className="restaurant-card" key={rest.id}
+                onClick={
+                  ()=> navigate("/restaurant",{state: {restaurant:rest.menuItems}})
+                  
+                  }
+                  >
 
                   <div className="restaurant-image">
 
